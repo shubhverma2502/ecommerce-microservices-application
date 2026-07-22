@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Confirmed</title>
+</head>
+
+<body style="margin:0;padding:0;background:#f4f6f9;font-family:Arial,sans-serif;">
+
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f9;padding:30px 0;">
+    <tr>
+        <td align="center">
+
+            <table width="650" cellpadding="0" cellspacing="0"
+                   style="background:#ffffff;border-radius:8px;overflow:hidden;">
+
+                <!-- Header -->
+                <tr>
+                    <td align="center"
+                        style="background:#28a745;color:white;padding:25px;">
+                        <h1 style="margin:0;">
+                            🎉 Order Confirmed
+                        </h1>
+                        <p style="margin-top:10px;font-size:16px;">
+                            Your payment was successful.
+                        </p>
+                    </td>
+                </tr>
+
+                <!-- Body -->
+                <tr>
+                    <td style="padding:35px;">
+
+                        <p style="font-size:16px;">
+                            Hello <strong th:text="${customerName}"></strong>,
+                        </p>
+
+                        <p style="font-size:15px;line-height:25px;">
+                            Thank you for shopping with us!
+                            We have successfully received your payment and your
+                            order has been confirmed.
+                        </p>
+
+                        <table width="100%" cellpadding="10"
+                               style="margin-top:25px;border-collapse:collapse;border:1px solid #dddddd;">
+
+                            <tr style="background:#f7f7f7;">
+                                <td><strong>Order Number</strong></td>
+                                <td th:text="${orderNumber}"></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Payment Reference</strong></td>
+                                <td th:text="${paymentReference}"></td>
+                            </tr>
+
+                            <tr style="background:#f7f7f7;">
+                                <td><strong>Transaction ID</strong></td>
+                                <td th:text="${transactionId}"></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Total Amount</strong></td>
+                                <td>
+                                    ₹ <span th:text="${amount}"></span>
+                                </td>
+                            </tr>
+
+                            <tr style="background:#f7f7f7;">
+                                <td><strong>Order Status</strong></td>
+                                <td>
+                                    <span style="color:green;font-weight:bold;">
+                                        CONFIRMED
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Payment Status</strong></td>
+                                <td>
+                                    <span style="color:green;font-weight:bold;">
+                                        SUCCESS
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </table>
+
+                        <p style="margin-top:30px;font-size:15px;line-height:24px;">
+                            Our team is now preparing your order for shipment.
+                            You will receive another email once your order has
+                            been shipped.
+                        </p>
+
+                        <div style="text-align:center;margin-top:35px;">
+                            <a href="#"
+                               style="background:#28a745;color:white;
+                                      text-decoration:none;
+                                      padding:14px 28px;
+                                      border-radius:5px;
+                                      font-weight:bold;">
+                                View Order
+                            </a>
+                        </div>
+
+                    </td>
+                </tr>
+
+                <!-- Footer -->
+                <tr>
+                    <td align="center"
+                        style="background:#f4f4f4;padding:20px;color:#777777;font-size:13px;">
+
+                        Thank you for choosing our store ❤️
+
+                        <br><br>
+
+                        © 2026 E-Commerce Application
+
+                    </td>
+                </tr>
+
+            </table>
+
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

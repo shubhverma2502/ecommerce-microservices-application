@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Refunded</title>
+</head>
+<body>
+
+<h2>Payment Refunded 💰</h2>
+
+<p>Hello <strong th:text="${customerName}"></strong>,</p>
+
+<p>Your refund has been processed successfully.</p>
+
+<table>
+
+    <tr>
+        <td><strong>Payment Reference</strong></td>
+        <td th:text="${paymentReference}"></td>
+    </tr>
+
+    <tr>
+        <td><strong>Refund Amount</strong></td>
+        <td>₹ <span th:text="${amount}"></span></td>
+    </tr>
+
+</table>
+
+<br>
+
+<p>The amount will be credited to your original payment method shortly.</p>
+
+<p>
+    Regards,<br>
+    E-Commerce Team
+</p>
+
+</body>
+</html>

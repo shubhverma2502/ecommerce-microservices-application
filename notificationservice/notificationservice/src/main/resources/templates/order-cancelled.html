@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Cancelled</title>
+</head>
+<body>
+
+<h2>Order Cancelled</h2>
+
+<p>Hello <strong th:text="${customerName}"></strong>,</p>
+
+<p>Your order has been cancelled successfully.</p>
+
+<table>
+
+    <tr>
+        <td><strong>Order Number</strong></td>
+        <td th:text="${orderNumber}"></td>
+    </tr>
+
+</table>
+
+<br>
+
+<p>If your payment was completed, the refund will be processed shortly.</p>
+
+<p>
+    Regards,<br>
+    E-Commerce Team
+</p>
+
+</body>
+</html>

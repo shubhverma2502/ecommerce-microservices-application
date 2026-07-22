@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Failed</title>
+</head>
+<body>
+
+<h2>Payment Failed ❌</h2>
+
+<p>Hello <strong th:text="${customerName}"></strong>,</p>
+
+<p>Unfortunately, your payment could not be completed.</p>
+
+<table>
+
+    <tr>
+        <td><strong>Payment Reference</strong></td>
+        <td th:text="${paymentReference}"></td>
+    </tr>
+
+    <tr>
+        <td><strong>Reason</strong></td>
+        <td th:text="${reason}"></td>
+    </tr>
+
+</table>
+
+<br>
+
+<p>Please try again.</p>
+
+<p>
+    Regards,<br>
+    E-Commerce Team
+</p>
+
+</body>
+</html>
