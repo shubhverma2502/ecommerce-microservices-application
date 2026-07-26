@@ -27,6 +27,7 @@ public class GlobalExceptionHandler
             ServerWebExchange exchange,
             Throwable ex) {
 
+        ex.printStackTrace();
 
         HttpStatus status;
         String message;
@@ -45,7 +46,7 @@ public class GlobalExceptionHandler
         } else {
 
             status = HttpStatus.INTERNAL_SERVER_ERROR;
-            message = "Something went wrong";
+            message = ex.getMessage();
         }
 
 
