@@ -53,9 +53,15 @@ public class OrderController {
 
     @GetMapping("all-orders")
     public ResponseEntity<List<OrderResponse>> getAllOrders() {
-
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        Long userId = (Long) authentication.getDetails();
+        String role = authentication.getAuthorities()
+                      .stream()
+                      .findFirst()
+                      .orElseThrow()
+                      .getAuthority();
         return ResponseEntity.ok(
-                orderService.getAllOrders());
+                orderService.getAllOrders(userId,role));
     }
 
 

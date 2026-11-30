@@ -151,10 +151,17 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<OrderResponse> getAllOrders() {
+    public List<OrderResponse> getAllOrders(Long userId, String role) {
 
-        return orderRepository.findAll()
-                .stream()
+        List<Order> orders;
+
+        if ("ROLE_ADMIN".equals(role)) {
+            orders = orderRepository.findAll();
+        } else {
+            orders = orderRepository.findByUserId(userId);
+        }
+
+        return orders.stream()
                 .map(this::mapToResponse)
                 .toList();
     }

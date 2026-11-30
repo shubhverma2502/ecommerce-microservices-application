@@ -16,7 +16,7 @@ public interface OrderService {
 
     List<OrderResponse> getOrdersByUser(Long userId);
 
-    List<OrderResponse> getAllOrders();
+    List<OrderResponse> getAllOrders(Long userId, String role);
 
     // Customer/Admin
     OrderResponse cancelOrder(Long orderId);

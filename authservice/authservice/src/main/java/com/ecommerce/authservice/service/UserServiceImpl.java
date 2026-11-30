@@ -1,11 +1,9 @@
 package com.ecommerce.authservice.service;
 
-import com.ecommerce.authservice.entity.Role;
 import com.ecommerce.authservice.entity.User;
 import com.ecommerce.authservice.exception.UserNotFoundException;
 import com.ecommerce.authservice.payload.UserResponse;
 import com.ecommerce.authservice.repository.UserRepository;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
