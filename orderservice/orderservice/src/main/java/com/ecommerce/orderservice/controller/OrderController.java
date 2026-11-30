@@ -2,6 +2,7 @@ package com.ecommerce.orderservice.controller;
 
 import com.ecommerce.orderservice.enums.OrderStatusEnum;
 import com.ecommerce.orderservice.enums.PaymentStatusEnum;
+import com.ecommerce.orderservice.payload.CheckoutRequest;
 import com.ecommerce.orderservice.payload.OrderRequest;
 import com.ecommerce.orderservice.payload.OrderResponse;
 import com.ecommerce.orderservice.service.OrderService;
@@ -99,5 +100,18 @@ public class OrderController {
 
         return ResponseEntity.ok(
                 orderService.cancelAfterRefund(orderId));
+    }
+
+    @PostMapping("/{orderId}/pay")
+    public ResponseEntity<?> initiatePayment(
+            @PathVariable Long orderId,
+            @Valid @RequestBody CheckoutRequest checkoutRequest) {
+
+        return ResponseEntity.ok(
+                orderService.initiatePayment(
+                        orderId,
+                        checkoutRequest.getPaymentMethod()
+                )
+        );
     }
 }

@@ -15,7 +15,7 @@ public interface PaymentService {
 
     List<PaymentResponse> getPaymentsByUser(Long userId);
 
-    List<PaymentResponse> getAllPayments();
+    List<PaymentResponse> getAllPayments(Long userId, String role);
 
     PaymentResponse refundPayment(Long paymentId);
 }

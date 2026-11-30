@@ -4,6 +4,7 @@ import com.ecommerce.orderservice.enums.OrderStatusEnum;
 import com.ecommerce.orderservice.enums.PaymentStatusEnum;
 import com.ecommerce.orderservice.payload.OrderRequest;
 import com.ecommerce.orderservice.payload.OrderResponse;
+import com.ecommerce.orderservice.payload.PaymentResponse;
 
 import java.util.List;
 
@@ -28,4 +29,6 @@ public interface OrderService {
     OrderResponse updatePaymentStatus(Long orderId, PaymentStatusEnum paymentStatus);
 
     OrderResponse cancelAfterRefund(Long orderId);
+
+    PaymentResponse initiatePayment(Long orderId, String paymentMethod);
 }

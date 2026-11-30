@@ -96,26 +96,39 @@ public class PaymentServiceImpl implements PaymentService{
                 OrderStatusEnum.CONFIRMED
         );
 
-        UserResponse response = authServiceClient
-                .getUserById(order.getUserId());
-
         try {
-            notificationServiceClient.sendNotification(
+            log.info("Fetching user details for userId: {}", order.getUserId());
 
+            UserResponse response = authServiceClient
+                    .getUserById(order.getUserId());
+
+            log.info("User details fetched. Email: {}", response.getEmail());
+
+            NotificationRequest notificationRequest =
                     NotificationRequest.builder()
                             .recipient(response.getEmail())
-                            .subject("🎉 Your Order Has Been Confirmed")
+                            .subject("Your Order Has Been Confirmed")
                             .notificationType(NotificationTypeEnum.ORDER_CONFIRMED)
                             .referenceId(order.getId())
-                            .customerName(response.getFirstname() + " " + response.getLastname())
+                            .customerName(
+                                    response.getFirstname() + " " + response.getLastname())
                             .orderNumber(order.getOrderNumber())
                             .amount(payment.getAmount())
                             .paymentReference(payment.getPaymentReference())
                             .transactionId(payment.getTransactionId())
-                            .build()
-            );
+                            .build();
+
+            log.info("Sending order confirmation notification for orderId: {}",
+                    order.getId());
+
+            NotificationResponse notificationResponse =
+                    notificationServiceClient.sendNotification(notificationRequest);
+
+            log.info("Notification service response: {}", notificationResponse);
+
         } catch (Exception ex) {
-            log.error("Failed to send notification", ex);
+            log.error("Failed to send order confirmation notification for orderId: {}",
+                    order.getId(), ex);
         }
 
         return mapToResponse(savedPayment);
@@ -173,10 +186,17 @@ public class PaymentServiceImpl implements PaymentService{
 
     @Override
     @Transactional(readOnly = true)
-    public List<PaymentResponse> getAllPayments() {
+    public List<PaymentResponse> getAllPayments(Long userId, String role) {
 
-        return paymentRepository.findAll()
-                .stream()
+        List<Payment> payments;
+
+        if ("ROLE_ADMIN".equals(role)) {
+            payments = paymentRepository.findAll();
+        } else {
+            payments = paymentRepository.findByUserId(userId);
+        }
+
+        return payments.stream()
                 .map(this::mapToResponse)
                 .toList();
     }

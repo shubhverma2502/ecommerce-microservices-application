@@ -2,13 +2,11 @@ package com.ecommerce.orderservice.service;
 
 import com.ecommerce.orderservice.client.AuthServiceClient;
 import com.ecommerce.orderservice.client.NotificationServiceClient;
+import com.ecommerce.orderservice.client.PaymentServiceClient;
 import com.ecommerce.orderservice.client.ProductServiceClient;
 import com.ecommerce.orderservice.entity.Order;
 import com.ecommerce.orderservice.entity.OrderItem;
-import com.ecommerce.orderservice.enums.NotificationTypeEnum;
-import com.ecommerce.orderservice.enums.OrderStatusEnum;
-import com.ecommerce.orderservice.enums.PaymentStatusEnum;
-import com.ecommerce.orderservice.enums.ProductStatusEnum;
+import com.ecommerce.orderservice.enums.*;
 import com.ecommerce.orderservice.exception.OrderNotFoundException;
 import com.ecommerce.orderservice.payload.*;
 import com.ecommerce.orderservice.repository.OrderRepository;
@@ -28,12 +26,14 @@ public class OrderServiceImpl implements OrderService {
     private final ProductServiceClient productServiceClient;
     private final AuthServiceClient authServiceClient;
     private final NotificationServiceClient notificationServiceClient;
+    private final PaymentServiceClient paymentServiceClient;
 
-    public OrderServiceImpl(OrderRepository orderRepository, ProductServiceClient productServiceClient, AuthServiceClient authServiceClient, NotificationServiceClient notificationServiceClient) {
+    public OrderServiceImpl(OrderRepository orderRepository, ProductServiceClient productServiceClient, AuthServiceClient authServiceClient, NotificationServiceClient notificationServiceClient, PaymentServiceClient paymentServiceClient) {
         this.orderRepository = orderRepository;
         this.productServiceClient = productServiceClient;
         this.authServiceClient = authServiceClient;
         this.notificationServiceClient = notificationServiceClient;
+        this.paymentServiceClient = paymentServiceClient;
     }
 
     private static final Logger log = LoggerFactory.getLogger(OrderServiceImpl.class);
@@ -307,5 +307,31 @@ public class OrderServiceImpl implements OrderService {
         Order updatedOrder = orderRepository.save(order);
 
         return mapToResponse(updatedOrder);
+    }
+
+    @Override
+    public PaymentResponse initiatePayment(Long orderId, String paymentMethod) {
+
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() ->
+                        new OrderNotFoundException(
+                                "Order not found with id : " + orderId));
+        if(order.getPaymentStatus() != PaymentStatusEnum.PENDING){
+            throw new IllegalStateException(
+                    "Payment cannot be initiated. Current payment status: "
+                            + order.getPaymentStatus()
+            );
+        }
+
+        PaymentMethodEnum paymentMethodEnum = PaymentMethodEnum.valueOf(
+                paymentMethod.toUpperCase()
+        );
+
+        PaymentRequest paymentRequest = PaymentRequest.builder()
+                .orderId(order.getId())
+                .amount(order.getTotalAmount())
+                .paymentMethod(paymentMethodEnum)
+                .build();
+        return paymentServiceClient.makePayment(paymentRequest);
     }
 }
